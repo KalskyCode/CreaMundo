@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: creamundo_web
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - creamundo_net
+
+# Sieć, która połączy nasz frontend z przyszłym backendem Pythona i bazą danych
+networks:
+  creamundo_net:
+    driver: bridge
