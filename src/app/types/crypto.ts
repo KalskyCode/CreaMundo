@@ -8,6 +8,7 @@ export interface ProjectKeyEnvelope {
     wrappedDek: string;
     iv: string;
     salt: string;
+    version: number;
 }
 
 export interface EncryptedRecord extends EncryptedBlob {
