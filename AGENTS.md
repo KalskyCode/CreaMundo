@@ -41,4 +41,12 @@ Zakaz wyszukiwania i filtrowania po stronie serwera: NIE implementuj na backendz
 Asynchroniczne stany UI: Zawsze uwzględniaj asynchroniczną naturę WebCrypto (opartą na Promise). Komponenty interfejsu muszą płynnie obsługiwać stany: zablokowany (Locked – oczekiwanie na hasło), deszyfrowanie (Decrypting – przetwarzanie grafów/tekstu) oraz błąd integralności (Tampered Data – błąd weryfikacji tagu GCM).
 
 Podejście Data-Driven / Contract-First: Zawsze najpierw projektuj, typuj i testuj kontrakty kryptograficzne oraz magazynu danych, zanim przejdziesz do budowania wizualnych komponentów UI.
+
+Dodatkowe zasady przed generowaniem kodu. Zanim zaczniesz cokolwiek generować zadaj sobie pytanie czy:
+- Czy to jest bezpieczne?
+- Czy to jest wydajne?
+- Czy to jest zrozumiałe?
+- Czy to jest łatwe w utrzymaniu?
+
+Jeśli nie masz 100% pewności co do którejś z odpowiedzi zadaj pytanie użytkownikowi. Nigdy nie wprowadzaj zmian i nie generuj kodu bez jasnej zgody użytkownika. 
 <!-- END:nextjs-agent-rules -->
