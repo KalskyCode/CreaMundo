@@ -5,24 +5,7 @@ import { useSessionStore } from '@/app/lib/store/useSessionStore'
 
 export default function Home() {
   const status = useSessionStore((state) => state.status)
-  const unlockSession = useSessionStore((state) => state.unlockSession)
   const lockSession = useSessionStore((state) => state.lockSession)
-
-  const handleUnlockTest = async () => {
-    try {
-      const testDek = await window.crypto.subtle.generateKey(
-        {
-          name: "AES-GCM",
-          length: 256,
-        },
-        false, 
-        ["encrypt", "decrypt"]
-      )
-      unlockSession(testDek)
-    } catch (e) {
-      console.error(e)
-    }
-  }
 
   const handleLockTest = () => {
     lockSession('manual')
@@ -45,14 +28,7 @@ export default function Home() {
           </div>
           
           <div>
-            {status !== 'unlocked' ? (
-              <button 
-                onClick={handleUnlockTest}
-                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium shadow-sm"
-              >
-                🔓 Symuluj Logowanie (Generuj DEK)
-              </button>
-            ) : (
+            {status === 'unlocked' && (
               <button 
                 onClick={handleLockTest}
                 className="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 transition-colors text-sm font-medium border border-gray-300"

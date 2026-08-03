@@ -6,6 +6,7 @@ import StarterKit from '@tiptap/starter-kit'
 import { Mentions } from './extensions/Mentions'
 import { EditorToolbar } from './EditorToolbar'
 import { useSessionStore } from '@/app/lib/store/useSessionStore'
+import { LoginView } from '../auth/LoginView'
 
 interface WorldEditorProps {
   initialContent?: string
@@ -41,14 +42,7 @@ export const WorldEditor = ({ initialContent = '', onChange }: WorldEditorProps)
   if (!mounted) return null
 
   if (status === 'locked') {
-    return (
-      <div className="flex items-center justify-center min-h-[300px] border-2 border-dashed border-gray-300 rounded-md bg-gray-50">
-        <div className="text-center">
-          <p className="text-gray-500 font-medium">Sesja zablokowana.</p>
-          <p className="text-sm text-gray-400 mt-1">Podaj hasło główne, aby odszyfrować treść.</p>
-        </div>
-      </div>
-    )
+    return <LoginView />
   }
 
   if (status === 'decrypting') {

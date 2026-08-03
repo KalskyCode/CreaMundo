@@ -53,6 +53,7 @@ export const wrapDEK = async (dek: CryptoKey, kek: CryptoKey, salt: Uint8Array):
         wrappedDek: bufferToBase64(wrappedKeyBuffer),
         iv: bufferToBase64(iv),
         salt: bufferToBase64(salt),
+        version: 1,
     };
 };
 
